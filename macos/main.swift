@@ -115,7 +115,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
         .sh{position:fixed;inset:0;display:grid;grid-template-columns:repeat(4,1fr);}
         .b{height:100%;background:#111111;border-right:1px solid rgba(244,244,240,.08);}
         .b:nth-child(2){background:#161615;}
-        .b:nth-child(4){background:#F4F4F0;border-right:none;border-left:1px solid rgba(17,17,17,.14);background-image:linear-gradient(to right,rgba(17,17,17,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(17,17,17,.05) 1px,transparent 1px);background-size:24px 24px;}
+        .b:nth-child(4){background:#161615;border-right:none;background-image:linear-gradient(to right,rgba(244,244,240,.03) 1px,transparent 1px),linear-gradient(to bottom,rgba(244,244,240,.03) 1px,transparent 1px);background-size:24px 24px;}
         .c{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;}
         .box{background:rgba(17,17,17,.88);border:1px solid rgba(244,244,240,.16);padding:9px 18px;display:inline-flex;align-items:stretch;line-height:1;}
         .pl{font-family:'Arial Black',Impact,sans-serif;font-size:24px;font-weight:900;letter-spacing:-0.04em;color:#F4F4F0;padding-right:5px;display:inline-flex;align-items:center;}

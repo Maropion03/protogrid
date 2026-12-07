@@ -1664,12 +1664,11 @@ body.boot-emerging .plate-card:nth-child(4) { animation-delay: 165ms; }
 .boot-blade:nth-child(2) { background: #161615; transition-delay: 85ms; }
 .boot-blade:nth-child(3) { background: #111111; transition-delay: 170ms; }
 .boot-blade:nth-child(4) {
-  background: #F4F4F0;
+  background: #161615;
   border-right: none;
-  border-left: 1px solid rgba(17, 17, 17, 0.14);
   background-image:
-    linear-gradient(to right, rgba(17, 17, 17, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(17, 17, 17, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(244, 244, 240, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 244, 240, 0.03) 1px, transparent 1px);
   background-size: 24px 24px;
   transition-delay: 255ms;
 }
@@ -1682,7 +1681,7 @@ body.boot-emerging .plate-card:nth-child(4) { animation-delay: 165ms; }
   letter-spacing: 0.12em;
   color: rgba(244, 244, 240, 0.28);
 }
-.boot-blade:nth-child(4) .boot-blade-tag { color: rgba(17, 17, 17, 0.36); }
+.boot-blade:nth-child(4) .boot-blade-tag { color: rgba(244, 244, 240, 0.34); }
 .boot-blade-accent {
   position: absolute;
   top: 0;
@@ -2613,7 +2612,7 @@ function finishBootReveal(immediate = false, specimenCount = null) {
       el.classList.remove('active', 'revealing');
       bootClosing = false;
       setTimeout(() => document.body.classList.remove('boot-emerging'), 900);
-    }, immediate ? 420 : 1240);
+    }, immediate ? 420 : 1320);
   }, waitMs);
 }
 
