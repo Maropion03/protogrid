@@ -1,0 +1,8 @@
+server.mjs
+macos/
+dist/
+assets/
+README.md
+LICENSE
+package.json
+.git/
