@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SaaS 商业化定价阶梯与 ARR 测算原型</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #111111; color: #F4F4F0; font-family: -apple-system, Inter, "PingFang SC", sans-serif; padding: 34px 42px; }
+  .hd { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; }
+  .mono { font-family: ui-monospace, monospace; font-size: 11px; letter-spacing: .08em; color: #9B9B95; }
+  .ctrl { background: #1B1B19; border: 1px solid rgba(255,255,255,.12); padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 24px; }
+  input[type=range] { width: 280px; accent-color: #FF4D00; }
+  .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .t { background: #181817; border: 1px solid rgba(255,255,255,.12); padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .t.hot { border-color: #FF4D00; background: #1E1917; }
+  .price { font-family: ui-monospace, monospace; font-size: 36px; font-weight: 800; }
+  .t ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #C8C8C2; }
+  .t li::before { content: '+ '; color: #FF4D00; font-family: ui-monospace, monospace; }
+  .toggle { border: 1px solid rgba(255,255,255,.2); background: transparent; color: #fff; padding: 7px 14px; font-family: ui-monospace, monospace; font-size: 11px; cursor: pointer; }
+  .toggle.on { background: #FF4D00; border-color: #FF4D00; }
+</style>
+</head>
+<body>
+<div class="hd">
+  <div>
+    <div class="mono">MONETIZATION // DRAFT SIMULATOR</div>
+    <h1 style="font-size:22px;margin-top:6px;">团队席位定价与预估 ARR 交互测算器</h1>
+  </div>
+  <button id="billBtn" class="toggle on" onclick="toggleAnnual()">按年付费 · 8 折生效中</button>
+</div>
+<div class="ctrl">
+  <div>
+    <div class="mono">ACTIVE TEAM SEATS</div>
+    <div style="font-size:24px;font-weight:800;margin-top:4px;"><span id="seatVal">25</span> 席位</div>
+  </div>
+  <input type="range" min="5" max="200" step="5" value="25" oninput="seats=+this.value;render()" />
+  <div style="text-align:right;">
+    <div class="mono">ESTIMATED ANNUAL REVENUE</div>
+    <div id="arrVal" style="font-family:ui-monospace,monospace;font-size:26px;font-weight:800;color:#FF4D00;margin-top:4px;">$0</div>
+  </div>
+</div>
+<div class="tiers">
+  <div class="t">
+    <div class="mono">01 // STARTER</div>
+    <div class="price" id="p0">$0</div>
+    <ul><li>本地无限 HTML 托管与分组</li><li>60fps 缩略图画廊与快捷键</li><li>开源 MIT 协议自由定制</li></ul>
+  </div>
+  <div class="t hot">
+    <div class="mono" style="color:#FF4D00;">02 // STUDIO PRO (RECOMMENDED)</div>
+    <div class="price" id="p1">$19</div>
+    <ul><li>一键云端评审链接与版本对比</li><li>多人评论锚点与拍板纪要导出</li><li>Figma / GitHub PR 自动同步</li></ul>
+  </div>
+  <div class="t">
+    <div class="mono">03 // ENTERPRISE</div>
+    <div class="price" id="p2">$49</div>
+    <ul><li>私有化部署与 SSO 权限审计</li><li>团队统一 Design Token 资产库</li><li>专属 SLA 与合规数据留存</li></ul>
+  </div>
+</div>
+<script>
+let seats = 25, annual = true;
+function toggleAnnual() {
+  annual = !annual;
+  const b = document.getElementById('billBtn');
+  b.classList.toggle('on', annual);
+  b.textContent = annual ? '按年付费 · 8 折生效中' : '按月付费 · 标准单价';
+  render();
+}
+function render() {
+  const mult = annual ? 0.8 : 1;
+  const pro = Math.round(19 * mult);
+  const ent = Math.round(49 * mult);
+  document.getElementById('seatVal').textContent = seats;
+  document.getElementById('p1').textContent = '$' + pro + '/seat';
+  document.getElementById('p2').textContent = '$' + ent + '/seat';
+  document.getElementById('arrVal').textContent = '$' + (seats * pro * 12).toLocaleString();
+}
+render();
+</script>
+</body>
+</html>

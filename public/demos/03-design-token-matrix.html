@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Swiss Industrial Design Token Matrix</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #F4F4F0; color: #111; font-family: -apple-system, Inter, "PingFang SC", sans-serif; padding: 32px 40px; background-image: linear-gradient(to right, rgba(17,17,17,.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(17,17,17,.04) 1px, transparent 1px); background-size: 24px 24px; }
+  .hd { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid rgba(17,17,17,.16); padding-bottom: 16px; margin-bottom: 24px; }
+  .mono { font-family: ui-monospace, monospace; font-size: 11px; letter-spacing: .08em; color: #666; }
+  h1 { font-size: 24px; letter-spacing: -.02em; margin-top: 6px; }
+  .swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 28px; }
+  .sw { background: #fff; border: 1px solid rgba(17,17,17,.14); cursor: pointer; transition: transform .15s; }
+  .sw:hover { transform: translateY(-2px); border-color: #111; }
+  .sw-color { height: 84px; border-bottom: 1px solid rgba(17,17,17,.1); position: relative; }
+  .sw-info { padding: 12px; }
+  .sw-name { font-weight: 700; font-size: 13px; }
+  .sw-hex { font-family: ui-monospace, monospace; font-size: 11px; color: #666; margin-top: 4px; }
+  .grid2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; }
+  .panel { background: #fff; border: 1px solid rgba(17,17,17,.14); padding: 20px; }
+  .sp-row { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-family: ui-monospace, monospace; font-size: 11px; }
+  .sp-bar { height: 14px; background: #111; }
+  .toast { position: fixed; bottom: 20px; right: 20px; background: #111; color: #fff; padding: 8px 14px; font-family: ui-monospace, monospace; font-size: 11px; opacity: 0; transition: opacity .2s; }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="hd">
+  <div>
+    <div class="mono">SYSTEM // SWISS INDUSTRIAL CONSTRUCTIVISM</div>
+    <h1>Design Tokens 交互规范矩阵</h1>
+  </div>
+  <div class="mono">CLICK ANY TOKEN TO COPY CSS VAR</div>
+</div>
+<div class="swatches" id="swatches"></div>
+<div class="grid2">
+  <div class="panel">
+    <div class="mono">SPACING SCALE (4PX BASE GRID)</div>
+    <div id="spaces"></div>
+  </div>
+  <div class="panel">
+    <div class="mono">TYPOGRAPHY HIERARCHY</div>
+    <div style="margin-top:14px;display:flex;flex-direction:column;gap:12px;">
+      <div style="font-size:28px;font-weight:800;letter-spacing:-.03em;">Display 28 / -0.03em</div>
+      <div style="font-size:18px;font-weight:700;">Heading 18 / SemiBold</div>
+      <div style="font-size:13.5px;color:#3A3A36;line-height:1.6;">Body 13.5 / 1.6 — 精密仪器般的视觉克制，让原型内容本身成为绝对主角。</div>
+      <div class="mono" style="color:#FF4D00;">PLATE 01 // MONO 11PX · TRACKING +0.08EM</div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast">COPIED</div>
+<script>
+const TOKENS = [
+  ['--canvas', '#F4F4F0', '骨白图纸底'],
+  ['--surface', '#FFFFFF', '纯净卡片面'],
+  ['--ink', '#111111', '炭黑主墨色'],
+  ['--signal', '#FF4D00', '国际信号橙'],
+  ['--status-ok', '#12805C', '合规状态绿']
+];
+document.getElementById('swatches').innerHTML = TOKENS.map(([v, h, l]) => `
+  <div class="sw" onclick="copyVar('${v}: ${h}')">
+    <div class="sw-color" style="background:${h}"></div>
+    <div class="sw-info"><div class="sw-name">${l}</div><div class="sw-hex">${v} · ${h}</div></div>
+  </div>
+`).join('');
+document.getElementById('spaces').innerHTML = [4, 8, 12, 16, 24, 32, 48].map((px, i) => `
+  <div class="sp-row">
+    <span style="width:52px;">--sp-${i+1}</span>
+    <div class="sp-bar" style="width:${px * 4}px;background:${px===24?'#FF4D00':'#111'}"></div>
+    <span>${px}px</span>
+  </div>
+`).join('');
+function copyVar(txt) {
+  navigator.clipboard?.writeText(txt).catch(() => {});
+  const t = document.getElementById('toast');
+  t.textContent = 'COPIED // ' + txt;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1500);
+}
+</script>
+</body>
+</html>

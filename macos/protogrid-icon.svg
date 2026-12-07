@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <!-- Standard Apple macOS Icon Grid Squircle (412x412 centered in 512x512, rx=92) -->
+    <clipPath id="pg-squircle-clip">
+      <rect x="50" y="50" width="412" height="412" rx="92" />
+    </clipPath>
+    <linearGradient id="pg-base-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1D1D1C" />
+      <stop offset="100%" stop-color="#111111" />
+    </linearGradient>
+    <linearGradient id="pg-slash-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF621F" />
+      <stop offset="100%" stop-color="#FF4D00" />
+    </linearGradient>
+    <linearGradient id="pg-rim-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.24)" />
+      <stop offset="32%" stop-color="rgba(255,255,255,0.04)" />
+      <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+    </linearGradient>
+    <filter id="pg-drop" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000000" flood-opacity="0.28" />
+    </filter>
+    <filter id="pg-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+  </defs>
+
+  <!-- macOS Squircle Enclosure with Subtle Elevation -->
+  <rect x="50" y="50" width="412" height="412" rx="92" fill="url(#pg-base-grad)" filter="url(#pg-drop)" />
+
+  <g clip-path="url(#pg-squircle-clip)">
+    <!-- Ultra-faint Architectural Micro-Grid Inside Hardware Face -->
+    <g stroke="rgba(244,244,240,0.035)" stroke-width="1">
+      <line x1="153" y1="50" x2="153" y2="462" />
+      <line x1="256" y1="50" x2="256" y2="462" />
+      <line x1="359" y1="50" x2="359" y2="462" />
+      <line x1="50" y1="153" x2="462" y2="153" />
+      <line x1="50" y1="256" x2="462" y2="256" />
+      <line x1="50" y1="359" x2="462" y2="359" />
+    </g>
+
+    <!-- Top-Left Signal Orange Anchor Pixel (Optically Aligned with Corner Radius) -->
+    <rect x="108" y="108" width="20" height="20" fill="#FF4D00" />
+
+    <!-- Left '<' Pure Stepped Pixel Chevron (28x22 bold diagonal steps, zero T-bar artifact) -->
+    <g fill="#F4F4F0">
+      <rect x="170" y="152" width="26" height="22" />
+      <rect x="148" y="174" width="26" height="22" />
+      <rect x="126" y="196" width="26" height="22" />
+      <rect x="104" y="218" width="26" height="22" />
+      <rect x="126" y="240" width="26" height="22" />
+      <rect x="148" y="262" width="26" height="22" />
+      <rect x="170" y="284" width="26" height="22" />
+    </g>
+
+    <!-- Right '>' 1-Bit Checkerboard Dither Trail (Continuous & Aligned to 11px Half-Grid) -->
+    <g fill="#45454A">
+      <rect x="352" y="196" width="11" height="11" />
+      <rect x="363" y="207" width="11" height="11" />
+      <rect x="374" y="218" width="11" height="11" />
+      <rect x="385" y="229" width="11" height="11" />
+      <rect x="396" y="240" width="11" height="11" />
+      <rect x="407" y="251" width="11" height="11" />
+      <rect x="418" y="262" width="11" height="11" />
+      <rect x="407" y="273" width="11" height="11" />
+      <rect x="396" y="284" width="11" height="11" />
+      <rect x="385" y="295" width="11" height="11" />
+      <rect x="374" y="306" width="11" height="11" />
+      <rect x="363" y="317" width="11" height="11" />
+      <rect x="352" y="328" width="11" height="11" />
+    </g>
+
+    <!-- Right '>' Asymmetric Down-Shifted Pure Stepped Pixel Chevron -->
+    <g fill="#F4F4F0">
+      <rect x="316" y="196" width="26" height="22" />
+      <rect x="338" y="218" width="26" height="22" />
+      <rect x="360" y="240" width="26" height="22" />
+      <rect x="382" y="262" width="26" height="22" />
+      <rect x="360" y="284" width="26" height="22" />
+      <rect x="338" y="306" width="26" height="22" />
+      <rect x="316" y="328" width="26" height="22" />
+    </g>
+
+    <!-- Center Bold 22 deg Constructivist Signal Orange Slash '/' (Balanced Optical Length) -->
+    <g transform="rotate(22 256 256)">
+      <rect x="236" y="92" width="40" height="328" fill="url(#pg-slash-grad)" />
+    </g>
+
+    <!-- Bottom-Right Dual Pixel Balance Dots (Optically Nested Inside Corner) -->
+    <rect x="362" y="388" width="14" height="14" fill="#F4F4F0" />
+    <rect x="386" y="388" width="14" height="14" fill="#F4F4F0" opacity="0.45" />
+
+    <!-- Subtle Anodized Matte Grain -->
+    <rect x="50" y="50" width="412" height="412" filter="url(#pg-grain)" opacity="0.045" />
+  </g>
+
+  <!-- Crisp 1.5px Top Rim Specular Edge -->
+  <rect x="51" y="51" width="410" height="410" rx="91" fill="none" stroke="url(#pg-rim-grad)" stroke-width="2" />
+</svg>

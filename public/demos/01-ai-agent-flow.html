@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Agent 编排画布 & Trace 调试原型</title>
+<style>
+  :root {
+    --bg: #0E0F12; --panel: #16181E; --line: rgba(255,255,255,0.1);
+    --text: #F2F4F8; --muted: #8B92A5; --accent: #FF4D00; --ok: #10B981; --blue: #3B82F6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, "PingFang SC", Inter, sans-serif; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+  header { height: 54px; padding: 0 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; background: #121419; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; letter-spacing: .04em; }
+  .pill { font-family: ui-monospace, monospace; font-size: 11px; padding: 3px 8px; border: 1px solid rgba(255,77,0,.45); color: var(--accent); background: rgba(255,77,0,.1); }
+  .btn { border: 1px solid var(--line); background: var(--panel); color: var(--text); padding: 7px 14px; font-size: 12px; cursor: pointer; font-family: ui-monospace, monospace; transition: .15s; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+  .btn:hover { opacity: .88; }
+  main { flex: 1; display: grid; grid-template-columns: 1fr 340px; min-height: 0; }
+  .canvas { position: relative; background-image: radial-gradient(rgba(255,255,255,.09) 1px, transparent 1px); background-size: 22px 22px; padding: 36px; display: flex; align-items: center; justify-content: center; gap: 28px; overflow: auto; }
+  .node { width: 210px; background: var(--panel); border: 1px solid var(--line); padding: 16px; cursor: pointer; position: relative; transition: transform .18s, border-color .18s, box-shadow .18s; }
+  .node:hover { transform: translateY(-3px); border-color: rgba(255,255,255,.28); }
+  .node.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 14px 32px rgba(0,0,0,.45); }
+  .node.running { border-color: var(--ok); }
+  .n-top { display: flex; justify-content: space-between; font-family: ui-monospace, monospace; font-size: 10px; color: var(--muted); margin-bottom: 10px; }
+  .n-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); display: inline-block; margin-right: 5px; }
+  .n-title { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .n-desc { font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 14px; }
+  .n-foot { display: flex; justify-content: space-between; font-family: ui-monospace, monospace; font-size: 11px; padding-top: 10px; border-top: 1px solid var(--line); color: #CBD5E1; }
+  .arrow { width: 32px; height: 2px; background: linear-gradient(90deg, rgba(255,255,255,.2), var(--accent)); position: relative; flex-shrink: 0; }
+  .arrow::after { content: ''; position: absolute; right: -1px; top: -4px; border: 5px solid transparent; border-left-color: var(--accent); }
+  .inspector { border-left: 1px solid var(--line); background: #121419; padding: 20px; display: flex; flex-direction: column; gap: 16px; overflow: auto; }
+  .ins-hd { font-family: ui-monospace, monospace; font-size: 11px; color: var(--muted); letter-spacing: .08em; }
+  .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .metric { background: var(--panel); border: 1px solid var(--line); padding: 12px; }
+  .metric .k { font-family: ui-monospace, monospace; font-size: 10px; color: var(--muted); }
+  .metric .v { font-family: ui-monospace, monospace; font-size: 20px; font-weight: 700; margin-top: 4px; color: var(--text); }
+  .code { background: #0B0C0F; border: 1px solid var(--line); padding: 14px; font-family: ui-monospace, monospace; font-size: 11.5px; line-height: 1.6; color: #A7F3D0; white-space: pre-wrap; }
+  .bar-row { display: flex; flex-direction: column; gap: 8px; }
+  .bar-item { display: flex; align-items: center; gap: 8px; font-family: ui-monospace, monospace; font-size: 11px; }
+  .bar-track { flex: 1; height: 6px; background: rgba(255,255,255,.07); overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--accent); transition: width .35s ease; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="pill">SPEC // v2.4</span>
+    <span>AI Agent 编排画布 &amp; Trace 调试台</span>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center;">
+    <span id="runStatus" style="font-family:ui-monospace,monospace;font-size:11px;color:var(--ok);">● TRACE READY · 1,180ms</span>
+    <button class="btn primary" onclick="simulateRun()">▶ 模拟执行全链路</button>
+  </div>
+</header>
+<main>
+  <section class="canvas" id="canvas">
+    <div class="node active" data-id="router" onclick="selectNode('router')">
+      <div class="n-top"><span><i class="n-dot"></i>NODE 01</span><span>INTENT</span></div>
+      <div class="n-title">意图分类与路由</div>
+      <div class="n-desc">识别用户提问类型，决定走检索增强、工具调用或直答分支。</div>
+      <div class="n-foot"><span>142 ms</span><span>310 tok</span></div>
+    </div>
+    <div class="arrow"></div>
+    <div class="node" data-id="rag" onclick="selectNode('rag')">
+      <div class="n-top"><span><i class="n-dot" style="background:var(--blue)"></i>NODE 02</span><span>RETRIEVAL</span></div>
+      <div class="n-title">混合向量检索 + Rerank</div>
+      <div class="n-desc">BM25 + Dense 双路召回 Top-24，交叉编码器精排 Top-5 证据。</div>
+      <div class="n-foot"><span>286 ms</span><span>1,420 tok</span></div>
+    </div>
+    <div class="arrow"></div>
+    <div class="node" data-id="synth" onclick="selectNode('synth')">
+      <div class="n-top"><span><i class="n-dot" style="background:var(--accent)"></i>NODE 03</span><span>SYNTHESIS</span></div>
+      <div class="n-title">结构化答案与引用生成</div>
+      <div class="n-desc">基于引用约束生成 JSON + Markdown，自动拦截无依据幻觉断言。</div>
+      <div class="n-foot"><span>752 ms</span><span>890 tok</span></div>
+    </div>
+  </section>
+  <aside class="inspector">
+    <div class="ins-hd">NODE INSPECTOR // 点击左侧节点查看</div>
+    <h2 id="insTitle" style="font-size:17px;">意图分类与路由</h2>
+    <div class="metric-grid">
+      <div class="metric"><div class="k">LATENCY</div><div class="v" id="insLat">142ms</div></div>
+      <div class="metric"><div class="k">TOKENS</div><div class="v" id="insTok">310</div></div>
+      <div class="metric"><div class="k">CONFIDENCE</div><div class="v" id="insConf" style="color:var(--ok)">98.4%</div></div>
+      <div class="metric"><div class="k">COST</div><div class="v" id="insCost">$0.0004</div></div>
+    </div>
+    <div class="ins-hd">LATENCY BREAKDOWN</div>
+    <div class="bar-row" id="barRow"></div>
+    <div class="ins-hd">TRACE PAYLOAD (JSON)</div>
+    <pre class="code" id="insJson"></pre>
+  </aside>
+</main>
+<script>
+const NODES = {
+  router: {
+    title: '意图分类与路由', lat: '142ms', tok: '310', conf: '98.4%', cost: '$0.0004',
+    bars: [['Prompt', 18], ['TTFT', 42], ['Decode', 40]],
+    json: { node: 'intent_router', model: 'flash-2.5', route: 'hybrid_rag', confidence: 0.984, fallback: false }
+  },
+  rag: {
+    title: '混合向量检索 + Rerank', lat: '286ms', tok: '1,420', conf: '94.1%', cost: '$0.0009',
+    bars: [['Embed', 22], ['ANN+BM25', 31], ['Rerank', 47]],
+    json: { node: 'hybrid_rag', recall_k: 24, rerank_k: 5, top_score: 0.941, hit_cache: true }
+  },
+  synth: {
+    title: '结构化答案与引用生成', lat: '752ms', tok: '890', conf: '96.8%', cost: '$0.0028',
+    bars: [['Prefill', 24], ['Stream', 64], ['Guard', 12]],
+    json: { node: 'grounded_synth', citations: 5, hallucination_check: 'PASS', schema_valid: true }
+  }
+};
+function selectNode(id) {
+  document.querySelectorAll('.node').forEach(n => n.classList.toggle('active', n.dataset.id === id));
+  const d = NODES[id];
+  document.getElementById('insTitle').textContent = d.title;
+  document.getElementById('insLat').textContent = d.lat;
+  document.getElementById('insTok').textContent = d.tok;
+  document.getElementById('insConf').textContent = d.conf;
+  document.getElementById('insCost').textContent = d.cost;
+  document.getElementById('barRow').innerHTML = d.bars.map(([k, v]) =>
+    `<div class="bar-item"><span style="width:68px;color:var(--muted)">${k}</span><div class="bar-track"><div class="bar-fill" style="width:${v}%"></div></div><span style="width:32px;text-align:right">${v}%</span></div>`
+  ).join('');
+  document.getElementById('insJson').textContent = JSON.stringify(d.json, null, 2);
+}
+function simulateRun() {
+  const ids = ['router', 'rag', 'synth'];
+  const status = document.getElementById('runStatus');
+  status.textContent = '● EXECUTING TRACE...';
+  ids.forEach((id, i) => {
+    setTimeout(() => {
+      selectNode(id);
+      if (i === ids.length - 1) status.textContent = '● TRACE PASSED · 1,180ms';
+    }, i * 380);
+  });
+}
+selectNode('router');
+</script>
+</body>
+</html>

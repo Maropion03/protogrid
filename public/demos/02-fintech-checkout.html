@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>高转化收银台 Before/After 交互评审原型</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #F4F4F0; color: #111; font-family: -apple-system, "PingFang SC", Inter, sans-serif; min-height: 100vh; padding: 28px 36px; }
+  .top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; border-bottom: 1px solid rgba(17,17,17,.14); margin-bottom: 24px; }
+  .tag { font-family: ui-monospace, monospace; font-size: 11px; background: #111; color: #fff; padding: 3px 8px; letter-spacing: .06em; }
+  .seg { display: inline-flex; border: 1px solid rgba(17,17,17,.2); background: #fff; }
+  .seg button { border: none; background: transparent; padding: 8px 16px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .seg button.active { background: #111; color: #fff; }
+  .layout { display: grid; grid-template-columns: 380px 1fr; gap: 28px; align-items: start; }
+  .phone { background: #fff; border: 1px solid rgba(17,17,17,.16); border-radius: 24px; padding: 20px; box-shadow: 0 20px 50px rgba(17,17,17,.08); }
+  .p-head { display: flex; justify-content: space-between; font-size: 12px; color: #666; margin-bottom: 16px; font-family: ui-monospace, monospace; }
+  .amount { font-size: 36px; font-weight: 800; letter-spacing: -.03em; margin: 6px 0 18px; }
+  .method { border: 1.5px solid rgba(17,17,17,.14); padding: 13px 14px; margin-bottom: 10px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: .15s; }
+  .method.sel { border-color: #FF4D00; background: rgba(255,77,0,.05); }
+  .cta { width: 100%; border: none; background: #111; color: #fff; padding: 14px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 12px; }
+  .cta.after { background: #FF4D00; }
+  .card { background: #fff; border: 1px solid rgba(17,17,17,.14); padding: 22px; margin-bottom: 16px; }
+  .card h3 { font-size: 15px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .kpi { background: #F9F9F6; border: 1px solid rgba(17,17,17,.1); padding: 14px; }
+  .kpi .k { font-family: ui-monospace, monospace; font-size: 11px; color: #666; }
+  .kpi .v { font-size: 24px; font-weight: 800; margin-top: 6px; font-family: ui-monospace, monospace; }
+  .diff-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: #333; }
+  .diff-list li { padding-left: 14px; border-left: 3px solid #FF4D00; line-height: 1.5; }
+  .badge-save { font-size: 11px; background: #ECFDF5; color: #059669; padding: 2px 7px; border-radius: 4px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <span class="tag">PRD REVIEW // CHECKOUT V3</span>
+    <h1 style="font-size:20px;margin-top:8px;">移动收银台一键支付改造方案（改造前 vs 改造后）</h1>
+  </div>
+  <div class="seg">
+    <button id="btnBefore" onclick="setMode('before')">改造前 · 现网漏斗</button>
+    <button id="btnAfter" class="active" onclick="setMode('after')">改造后 · 极速收银台</button>
+  </div>
+</div>
+<div class="layout">
+  <div class="phone">
+    <div class="p-head"><span>ORDER #PG-9042</span><span id="modePill" style="color:#FF4D00;">AFTER V3</span></div>
+    <div style="font-size:12px;color:#666;">PROTOGRID Pro 年度订阅</div>
+    <div class="amount">¥ 198.00</div>
+    <div id="methods"></div>
+    <div id="promoHint" style="font-size:12px;color:#059669;background:#ECFDF5;padding:9px 12px;border-radius:8px;margin-top:6px;">
+      已自动应用最优立减券 -¥20，无需手动勾选
+    </div>
+    <button id="payBtn" class="cta after" onclick="mockPay()">面容 / 一键完成支付 · ¥178.00</button>
+  </div>
+  <div>
+    <div class="card">
+      <h3><span class="tag" style="background:#FF4D00;">IMPACT</span> 核心转化指标预估</h3>
+      <div class="kpis">
+        <div class="kpi"><div class="k">PAYMENT CVR</div><div class="v" id="kCvr">84.6%</div></div>
+        <div class="kpi"><div class="k">MEDIAN TIME</div><div class="v" id="kTime">4.2s</div></div>
+        <div class="kpi"><div class="k">DROP-OFF</div><div class="v" id="kDrop">-11.4%</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>改造核心改动点（点击右上角切换对比）</h3>
+      <ul class="diff-list" id="diffList"></ul>
+    </div>
+  </div>
+</div>
+<script>
+let curMode = 'after', selIdx = 0;
+const DATA = {
+  before: {
+    pill: 'BEFORE · LEGACY', cvr: '73.2%', time: '14.8s', drop: '26.8%',
+    promo: false, btn: '下一步：核对账单并选择优惠券',
+    methods: [['银行卡快捷支付', '需输入短信验证码'], ['第三方钱包 A', '跳转外部 App'], ['第三方钱包 B', '跳转外部 App'], ['企业对公转账', '人工核销']],
+    diffs: ['现网需要 3 次页面跳转 + 手动展开优惠券弹窗，导致 18% 用户在支付前流失。', '默认未记忆上次成功支付渠道，每次均需从 4 个平铺选项重新勾选。', '验证码超时与跳转回跳失败缺少兜底引导。']
+  },
+  after: {
+    pill: 'AFTER · V3', cvr: '84.6%', time: '4.2s', drop: '15.4%',
+    promo: true, btn: '面容 / 一键完成支付 · ¥178.00',
+    methods: [['Apple Pay · 尾号 8842', '推荐 · 秒付'], ['常用快捷钱包', '上次使用']],
+    diffs: ['首屏仅保留「智能推荐 + 上次成功渠道」2 项，其余低频渠道折叠至底部抽屉。', '优惠券引擎自动择优扣减，消除“退出找券再回来”的跳出路径。', '支付按钮实时展示折后实付金额，并接入 Biometric 一键确认。']
+  }
+};
+function setMode(m) {
+  curMode = m; selIdx = 0;
+  document.getElementById('btnBefore').classList.toggle('active', m === 'before');
+  document.getElementById('btnAfter').classList.toggle('active', m === 'after');
+  const d = DATA[m];
+  document.getElementById('modePill').textContent = d.pill;
+  document.getElementById('kCvr').textContent = d.cvr;
+  document.getElementById('kTime').textContent = d.time;
+  document.getElementById('kDrop').textContent = d.drop;
+  document.getElementById('promoHint').style.display = d.promo ? 'block' : 'none';
+  const btn = document.getElementById('payBtn');
+  btn.textContent = d.btn;
+  btn.className = 'cta ' + (m === 'after' ? 'after' : '');
+  document.getElementById('diffList').innerHTML = d.diffs.map(x => `<li>${x}</li>`).join('');
+  renderMethods();
+}
+function renderMethods() {
+  const list = DATA[curMode].methods;
+  document.getElementById('methods').innerHTML = list.map((m, i) => `
+    <div class="method ${i === selIdx ? 'sel' : ''}" onclick="selIdx=${i};renderMethods()">
+      <div><div style="font-size:13.5px;font-weight:700;">${m[0]}</div><div style="font-size:11.5px;color:#666;margin-top:2px;">${m[1]}</div></div>
+      ${i === 0 && curMode === 'after' ? '<span class="badge-save">FAST</span>' : '<span style="font-family:ui-monospace,monospace;font-size:11px;color:#999;">0'+(i+1)+'</span>'}
+    </div>
+  `).join('');
+}
+function mockPay() {
+  const btn = document.getElementById('payBtn');
+  const old = btn.textContent;
+  btn.textContent = '✓ 模拟支付成功（评审演示态）';
+  setTimeout(() => btn.textContent = old, 1400);
+}
+setMode('after');
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+.vercel/
+dist/
+data/
+imported/
+*.app/
+macos/AppIcon.iconset/
+macos/protogrid-icon-1024.png
+*.zip

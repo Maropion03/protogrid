@@ -1,0 +1,35 @@
+{
+  "name": "protogrid",
+  "version": "1.2.0",
+  "description": "Swiss Industrial Constructivism local HTML prototype workbench — zero-dependency Node server + native macOS AppKit shell",
+  "type": "module",
+  "bin": {
+    "protogrid": "./server.mjs"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs --dir ./public/demos",
+    "build:mac": "bash macos/build_app.sh"
+  },
+  "keywords": [
+    "html",
+    "prototype",
+    "workbench",
+    "design-tools",
+    "pm",
+    "prd",
+    "macos",
+    "constructivism",
+    "local-first"
+  ],
+  "author": "Maropion",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Maropion03/protogrid.git"
+  },
+  "homepage": "https://github.com/Maropion03/protogrid"
+}
