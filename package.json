@@ -1,7 +1,7 @@
 {
   "name": "protogrid",
   "version": "1.2.0",
-  "description": "Swiss Industrial Constructivism local HTML prototype workbench — zero-dependency Node server + native macOS AppKit shell",
+  "description": "Local-first HTML prototype & interactive PRD workbench — zero-dependency Node server + native macOS AppKit shell",
   "type": "module",
   "bin": {
     "protogrid": "./server.mjs"

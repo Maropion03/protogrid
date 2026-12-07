@@ -1,7 +1,7 @@
 <div align="center">
   <img src="./macos/protogrid-icon.svg" width="96" height="96" alt="PROTOGRID Icon" />
   <h1>PROTOGRID</h1>
-  <p><strong>Local HTML Prototype Workbench</strong><br/>A calm, local-first workspace for organizing and presenting AI-generated HTML prototypes.</p>
+  <p><strong>Local HTML Prototype &amp; Interactive PRD Workbench</strong><br/>A calm, local-first workspace for organizing and presenting AI-generated HTML prototypes and interactive HTML PRDs.</p>
   <p>
     <strong>English</strong> &nbsp;|&nbsp; <a href="./README.zh-CN.md">简体中文</a>
   </p>
@@ -18,7 +18,7 @@
 
 > Generating interactive single-file `.html` prototypes and PRDs every day with Claude, Gemini, Cursor, or v0 — only to lose them in a chaotic `Downloads/` folder of `final_v3_fixed.html` files?
 >
-> **PROTOGRID** is a **zero-dependency, local-first** workbench that turns scattered HTML prototypes into a visual thumbnail gallery organized by feature/requirement, complete with drag-and-drop mounting, embedded review, and zero-reload fullscreen presentation.
+> **PROTOGRID** is a **zero-dependency, local-first** workbench that turns scattered HTML prototypes and interactive HTML PRDs into a visual thumbnail gallery organized by feature/requirement, complete with drag-and-drop mounting, embedded review, and zero-reload fullscreen presentation.
 
 <p align="center">
   <img src="./assets/banner-gallery.png" alt="PROTOGRID Gallery View" width="100%" />
@@ -34,10 +34,10 @@
 
 - **Visual Gallery Organized by Requirement**
   - Automatically scans your local workspace for `.html` files and caches crisp `1280×800` PNG thumbnails locally (via Headless Chrome, keyed by file `mtime`) for smooth 60/120fps scrolling — no sluggish multi-iframe grids.
-  - Group prototypes by requirement/feature with `P0`/`P1` priority badges, pin active drafts, archive old iterations without deleting source files, and search instantly with `⌘K`.
+  - Group prototypes and HTML PRDs by requirement/feature with `P0`/`P1` priority badges, pin active drafts, archive old iterations without deleting source files, and search instantly with `⌘K`.
 - **Two-Stage Review: Embedded First, Fullscreen On Demand**
-  - Click any card to interact with the prototype right next to the sidebar directory for 1-second switching between specs.
-  - Press `F` to promote the active prototype to **zero-reload fullscreen** (preserving all in-page state), switch specs with `← / →`, toggle `1280px` laptop viewport simulation, and step back with `ESC`.
+  - Click any card to read or interact with the HTML PRD / prototype right next to the sidebar directory for 1-second switching between specs.
+  - Press `F` to promote the active document or prototype to **zero-reload fullscreen** (preserving all in-page state and inline edits), switch specs with `← / →`, toggle `1280px` laptop viewport simulation, and step back with `ESC`.
 - **Global Drag-and-Drop Mounting**
   - Drop any local `.html` file anywhere onto the window to mount it into a group immediately — zero manual folder wrangling.
 - **Swiss Industrial Constructivism Aesthetic**
@@ -46,7 +46,7 @@
   - Backend (`server.mjs`) runs purely on Node.js built-ins — **0 npm dependencies**.
   - Native macOS shell (`PROTOGRID.app`) is compiled from pure Swift AppKit + `WKWebView` (~156 KB binary, zero Electron bloat). All files stay on your disk with zero cloud uploads.
 - **Zero-Install Interactive Web Demo**
-  - When deployed statically (e.g., on Vercel), PROTOGRID automatically switches to **Web Demo Mode** with 5 built-in interactive showcase prototypes and browser-side drag-and-drop mounting (powered by `localStorage` + Blob URLs, completely private in your browser).
+  - When deployed statically (e.g., on Vercel), PROTOGRID automatically switches to **Web Demo Mode** with 5 built-in interactive showcase HTML PRDs & prototypes and browser-side drag-and-drop mounting (powered by `localStorage` + Blob URLs, completely private in your browser).
 
 ---
 
@@ -68,7 +68,7 @@ Download `PROTOGRID-macOS-arm64.zip` from [Releases](https://github.com/Maropion
 git clone https://github.com/Maropion03/protogrid.git
 cd protogrid
 
-# Host any local folder containing HTML prototypes
+# Host any local folder containing HTML prototypes & PRDs
 node server.mjs --dir ~/Downloads/my-prototypes --port 38420
 ```
 
