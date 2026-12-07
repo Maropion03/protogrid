@@ -1,21 +1,24 @@
 <div align="center">
   <img src="./macos/protogrid-icon.svg" width="96" height="96" alt="PROTOGRID Icon" />
   <h1>PROTOGRID</h1>
-  <p><strong>Swiss Industrial Constructivism Local HTML Prototype Workbench</strong><br/>专为 AI 时代产品经理、设计师与独立开发者打造的本地 HTML 原型托管工作台</p>
+  <p><strong>Local HTML Prototype Workbench</strong><br/>A calm, local-first workspace for organizing and presenting AI-generated HTML prototypes.</p>
   <p>
-    <a href="https://protogrid.vercel.app"><strong>🌐 在线交互 Demo (Vercel)</strong></a>
+    <strong>English</strong> &nbsp;|&nbsp; <a href="./README.zh-CN.md">简体中文</a>
+  </p>
+  <p>
+    <a href="https://protogrid.vercel.app"><strong>Live Web Demo (Vercel)</strong></a>
     &nbsp;·&nbsp;
-    <a href="https://github.com/Maropion03/protogrid/releases/latest"><strong> 下载 macOS App (Apple Silicon)</strong></a>
+    <a href="https://github.com/Maropion03/protogrid/releases/latest"><strong>Download macOS App (Apple Silicon)</strong></a>
     &nbsp;·&nbsp;
-    <a href="#quick-start"><strong>⚡ 快速开始</strong></a>
+    <a href="#quick-start"><strong>Quick Start</strong></a>
   </p>
 </div>
 
 ---
 
-> 每天用 AI（Claude / Gemini / Cursor / v0）生成一堆单文件可交互 `.html` 原型和评审文档，结果全部散落在 `Downloads/` 里找不到、预览还要来回切标签页？
+> Generating interactive single-file `.html` prototypes and PRDs every day with Claude, Gemini, Cursor, or v0 — only to lose them in a chaotic `Downloads/` folder of `final_v3_fixed.html` files?
 >
-> **PROTOGRID** 是一个**零依赖、纯本地运行**的 HTML 原型工作台：自动扫描本地目录、按需求分组管理、60fps 高清缩略图画廊、支持全局拖拽挂载，以及点击内嵌预览 → 按需零重载全屏沉浸评审。
+> **PROTOGRID** is a **zero-dependency, local-first** workbench that turns scattered HTML prototypes into a visual thumbnail gallery organized by feature/requirement, complete with drag-and-drop mounting, embedded review, and zero-reload fullscreen presentation.
 
 <p align="center">
   <img src="./assets/banner-gallery.png" alt="PROTOGRID Gallery View" width="100%" />
@@ -27,84 +30,86 @@
 
 ---
 
-## 核心特性 Features
+## Features
 
-- **瑞士工业构成主义美学（Swiss Industrial Constructivism）**
-  - 骨白建筑图纸底 `#F4F4F0` + `1px` 极细结构线 + 制图十字准星 `+` + 克制的国际信号橙 `#FF4D00` 信号灯体系；
-  - 960ms 慢速丝滑百叶幕板冷启动动画 + Split-Type Tension 混排碰撞字标（双击左上角 Logo 可随时重播）；
-  - 4 项纯 GPU 微交互：鼠标阻尼视差几何图腾、机械字符解码（Scramble Text）、全屏扫描线拖拽蒙版、Hover 浮层操作 Dock。
-- **60/120fps 高清画廊与零重载全屏评审**
-  - 后端调用本机 Headless Chrome 按文件 `mtime` 缓存 1280×800 PNG 缩略图，彻底告别多 `iframe` 卡顿；
-  - **两段式预览**：点击卡片在右侧内嵌展示（保留左侧目录秒切），按 `F` 或点「全屏放大」原位进入零重载沉浸全屏，按 `ESC` 逐层退出，`← / →` 切换上下原型。
-- **零依赖 · 极致轻量**
-  - 本地服务 `server.mjs` 纯 Node.js 原生模块实现，**0 个 npm 第三方依赖**；
-  - macOS 原生桌面壳 `PROTOGRID.app` 基于纯 Swift AppKit + `WKWebView` 编译（仅 ~156 KB 原生二进制），关闭窗口自动回收本地服务。
-- **Web Demo 浏览器即开即玩**
-  - 部署到 Vercel 等静态托管平台时自动切换为 **Interactive Web Demo Mode**，内置 5 套交互原型，且支持直接将本地 `.html` 拖入浏览器挂载预览（基于浏览器本地存储 + Blob URL，零上传隐私安全）。
+- **Visual Gallery Organized by Requirement**
+  - Automatically scans your local workspace for `.html` files and caches crisp `1280×800` PNG thumbnails locally (via Headless Chrome, keyed by file `mtime`) for smooth 60/120fps scrolling — no sluggish multi-iframe grids.
+  - Group prototypes by requirement/feature with `P0`/`P1` priority badges, pin active drafts, archive old iterations without deleting source files, and search instantly with `⌘K`.
+- **Two-Stage Review: Embedded First, Fullscreen On Demand**
+  - Click any card to interact with the prototype right next to the sidebar directory for 1-second switching between specs.
+  - Press `F` to promote the active prototype to **zero-reload fullscreen** (preserving all in-page state), switch specs with `← / →`, toggle `1280px` laptop viewport simulation, and step back with `ESC`.
+- **Global Drag-and-Drop Mounting**
+  - Drop any local `.html` file anywhere onto the window to mount it into a group immediately — zero manual folder wrangling.
+- **Swiss Industrial Constructivism Aesthetic**
+  - Bone-white architectural grid canvas (`#F4F4F0`), `1px` hairlines, restrained Signal Orange (`#FF4D00`) status accents, a 4-blade dark shutter cold-boot animation (double-click the top-left logo to replay), and hover-only floating action docks that stay out of your way.
+- **Zero Dependencies · Local-First Privacy**
+  - Backend (`server.mjs`) runs purely on Node.js built-ins — **0 npm dependencies**.
+  - Native macOS shell (`PROTOGRID.app`) is compiled from pure Swift AppKit + `WKWebView` (~156 KB binary, zero Electron bloat). All files stay on your disk with zero cloud uploads.
+- **Zero-Install Interactive Web Demo**
+  - When deployed statically (e.g., on Vercel), PROTOGRID automatically switches to **Web Demo Mode** with 5 built-in interactive showcase prototypes and browser-side drag-and-drop mounting (powered by `localStorage` + Blob URLs, completely private in your browser).
 
 ---
 
-## 快速开始 Quick Start
+## Quick Start
 
-### 方式 1：直接下载 macOS 桌面应用（推荐）
+### Option 1: macOS Desktop App (Recommended)
 
-前往 [Releases](https://github.com/Maropion03/protogrid/releases/latest) 下载 `PROTOGRID-macOS-arm64.zip`（需本机已安装 Node.js 18+）：
+Download `PROTOGRID-macOS-arm64.zip` from [Releases](https://github.com/Maropion03/protogrid/releases/latest) (requires Node.js 18+ installed locally):
 
-1. 解压后将 `PROTOGRID.app` 拖入 `/Applications`（默认托管 `~/Documents/PROTOGRID`，支持全局拖入 `.html`）；
-   或将 `PROTOGRID.app` 直接放入任意包含 `.html` 文件的本地项目目录中，双击即可自动扫描该目录。
-2. 首次打开如遇 macOS 未签名安全提示，右键点击 App 选择「打开」，或在终端执行：
+1. Unzip and drag `PROTOGRID.app` into `/Applications` (defaults to hosting `~/Documents/PROTOGRID` and accepts global drag-and-drop `.html` files) — **or** drop `PROTOGRID.app` directly inside any project folder containing `.html` files to auto-scan that workspace.
+2. On first launch, if macOS Gatekeeper flags the ad-hoc signature, right-click `PROTOGRID.app` → **Open**, or run:
    ```bash
    xattr -cr /Applications/PROTOGRID.app
    ```
 
-### 方式 2：零依赖命令行运行（macOS / Linux / Windows）
+### Option 2: Zero-Dependency CLI (macOS / Linux / Windows)
 
 ```bash
 git clone https://github.com/Maropion03/protogrid.git
 cd protogrid
 
-# 托管任意包含 HTML 原型的本地文件夹
+# Host any local folder containing HTML prototypes
 node server.mjs --dir ~/Downloads/my-prototypes --port 38420
 ```
 
-浏览器打开 `http://127.0.0.1:38420` 即可使用。
+Then open `http://127.0.0.1:38420` in your browser.
 
-### 方式 3：本地从源码编译 macOS App
+### Option 3: Build the macOS App from Source
 
 ```bash
 npm run build:mac
-# 产物输出至 dist/PROTOGRID.app 与 dist/PROTOGRID-macOS-arm64.zip
+# Outputs dist/PROTOGRID.app and dist/PROTOGRID-macOS-arm64.zip
 ```
 
 ---
 
-## 快捷键 Shortcuts
+## Keyboard Shortcuts
 
-| 快捷键 | 功能 |
+| Shortcut | Action |
 | :--- | :--- |
-| `⌘K` / `Ctrl+K` | 聚焦全局搜索 |
-| `⌘B` / `Ctrl+B` | 折叠 / 展开左侧需求目录 |
-| `⌘[` / `⌘]` | 浏览历史后退 / 前进 |
-| `F` | 预览态进入 / 退出零重载全屏 |
-| `←` / `→` | 切换上一个 / 下一个原型 |
-| `ESC` | 退出全屏 → 返回画廊 → 关闭抽屉 |
-| 双击左上角 Logo | 重播构成主义百叶启动动画 |
+| `⌘K` / `Ctrl+K` | Focus global search |
+| `⌘B` / `Ctrl+B` | Toggle sidebar |
+| `⌘[` / `⌘]` | Navigate history back / forward |
+| `F` | Toggle zero-reload fullscreen preview |
+| `←` / `→` | Previous / next prototype |
+| `ESC` | Exit fullscreen → return to gallery → close drawer |
+| Double-click top-left logo | Replay 4-blade shutter boot animation |
 
 ---
 
-## 目录结构 Project Structure
+## Project Structure
 
 ```text
 protogrid/
-├── server.mjs           # 零依赖 Node.js 本地服务与 Headless Chrome 缩略图缓存
+├── server.mjs           # Zero-dependency Node.js server & Headless Chrome thumbnail cache
 ├── public/
-│   ├── index.html       # 完整前端工作台（支持 Local API / Static Web Demo 双模式）
-│   └── demos/           # 5 套内置交互原型与预渲染缩略图（用于 Vercel Demo）
+│   ├── index.html       # Full workbench UI (auto-switches between Local API & Web Demo)
+│   └── demos/           # 5 interactive showcase prototypes & pre-rendered thumbnails
 ├── macos/
-│   ├── main.swift       # 原生 Swift AppKit + WKWebView 无边框桌面壳
-│   ├── build_app.sh     # 一键编译 standalone .app 与 .zip 打包脚本
+│   ├── main.swift       # Native Swift AppKit + WKWebView frameless desktop shell
+│   ├── build_app.sh     # One-command standalone .app + .zip build script
 │   └── protogrid-icon.svg
-└── vercel.json          # Vercel 静态部署配置
+└── vercel.json          # Static deployment config for Vercel Web Demo
 ```
 
 ---
